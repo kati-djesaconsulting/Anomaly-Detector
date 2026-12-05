@@ -34,4 +34,17 @@ class HydraulicsTest < Minitest::Test
   def test_status_alarm_at_3
     assert_equal "ALARM", level_status(3.0)
   end
+
+  # Status colours
+  def test_colour_green_when_ok
+    assert_equal({ r: 46, g: 160, b: 67 }, status_colour(1.0))
+  end
+
+  def test_colour_amber_exactly_at_2
+    assert_equal({ r: 230, g: 150, b: 0 }, status_colour(2.0))
+  end
+
+  def test_colour_red_exactly_at_2_5
+    assert_equal({ r: 200, g: 40, b: 40 }, status_colour(2.5))
+  end
 end

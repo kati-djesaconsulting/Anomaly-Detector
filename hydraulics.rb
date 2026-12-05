@@ -27,3 +27,13 @@ def level_status(level)
     "OK"
   end
 end
+# Colour for each status, as red/green/blue values (0-255)
+def status_colour(level)
+  if level >= 2.5
+    { r: 200, g: 40, b: 40 }    # red
+  elsif level >= 2.0
+    { r: 230, g: 150, b: 0 }    # amber
+  else
+    { r: 46, g: 160, b: 67 }    # green
+  end
+end
