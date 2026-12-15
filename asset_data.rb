@@ -1,0 +1,19 @@
+# Test network with deliberate data problems.
+# Levels in metres above datum; conduit_height in millimetres.
+
+NODES = [
+  { node_id: "MH01", ground_level: 52.40, chamber_floor: 50.10 },
+  { node_id: "MH02", ground_level: 51.80, chamber_floor: 49.60 },
+  { node_id: "MH03", ground_level: nil,   chamber_floor: 49.90 },  # problem: missing ground level
+  { node_id: "MH04", ground_level: 50.90, chamber_floor: 51.20 },  # problem: floor above ground
+  { node_id: "CSO1", ground_level: 50.20, chamber_floor: 47.80 },
+  { node_id: "OUT1", ground_level: 49.50, chamber_floor: 47.00 }
+]
+
+CONDUITS = [
+  { id: "MH01.1", us_node_id: "MH01", ds_node_id: "MH02", us_invert: 50.10, ds_invert: 49.70, conduit_length: 40.0, conduit_height: 300 },
+  { id: "MH02.1", us_node_id: "MH02", ds_node_id: "MH04", us_invert: 49.60, ds_invert: 49.80, conduit_length: 35.0, conduit_height: 300 },  # problem: backfall
+  { id: "MH03.1", us_node_id: "MH03", ds_node_id: "MH04", us_invert: 49.90, ds_invert: 49.70, conduit_length: 0.0,  conduit_height: 225 },  # problem: zero length
+  { id: "MH04.1", us_node_id: "MH04", ds_node_id: "CSO1", us_invert: 51.20, ds_invert: 47.60, conduit_length: 60.0, conduit_height: 450 },  # problem: below CSO1 floor
+  { id: "CSO1.1", us_node_id: "CSO1", ds_node_id: "OUT1", us_invert: 47.80, ds_invert: 47.10, conduit_length: 50.0, conduit_height: nil }   # problem: missing height
+]

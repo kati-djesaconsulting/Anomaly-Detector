@@ -1,0 +1,40 @@
+def check_ground_level_present(node)
+    if node[:ground_level].nil? #is this missing, gives back true or false
+        {rule: "ground_level_present", object: node[:node_id], result: :finding, message: "Ground level is missing"}
+    else
+        {rule: "ground_level_present", object: node[:node_id], result: :pass, message: "Ground level is #{node[:ground_level]} m"}
+    end
+end
+
+def check_floor_below_ground(node)
+    if node[:chamber_floor].nil? || node[:ground_level].nil?
+        {rule: "floor_below_ground", object: node[:node_id], result: :not_evaluated,
+        message: "Ground level or chamber floor is missing" }
+    elsif node[:chamber_floor] > node[:ground_level]
+        {rule: "floor_below_ground", object: node[:node_id], result: :finding,
+        message: "Floor #{node[:chamber_floor]} m is above ground #{node[:ground_level]} m" }
+    else
+        {rule: "floor_below_ground", object: node[:node_id], result: :pass,
+        message: "Floor is below ground"}
+    end
+end
+
+def check_gradient(conduit)
+  if conduit[:us_invert].nil? || conduit[:ds_invert].nil? ||
+     conduit[:conduit_length].nil? || conduit[:conduit_length] <= 0
+    { rule: "gradient_downhill", object: conduit[:id], result: :not_evaluated,
+      message: "Inverts or length missing, or length is zero" }
+  else
+    gradient = (conduit[:us_invert] - conduit[:ds_invert]) / conduit[:conduit_length]
+    if gradient < 0
+      { rule: "gradient_downhill", object: conduit[:id], result: :finding,
+        message: "Adverse gradient #{gradient.round(4)} m/m" }
+    else
+      { rule: "gradient_downhill", object: conduit[:id], result: :pass,
+        message: "Gradient #{gradient.round(4)} m/m" }
+    end
+  end
+end
+
+#these functions check nodes 
+
