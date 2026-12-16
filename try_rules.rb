@@ -12,6 +12,7 @@ end
 
 CONDUITS.each do |conduit|
     results << check_gradient(conduit)
+    results << check_conduit_height(conduit)
 end
 
 puts "Checks run: #{results.length}"

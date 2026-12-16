@@ -61,4 +61,25 @@ class AnomalyRulesTest < Minitest::Test
     result = check_gradient(conduit)
     assert_equal :not_evaluated, result[:result]
   end
+
+  #conduit height present
+
+  def test_height_passes_when_height_is_positive
+    conduit = { id: "T10", conduit_height: 300}
+    result = check_conduit_height(conduit)
+    assert_equal :pass, result[:result]
+  end
+
+  def test_height_finding_when_height_is_nil
+    conduit = { id: "T11", conduit_height: nil}
+    result = check_conduit_height(conduit)
+    assert_equal :finding, result[:result]
+  end
+
+  def test_height_finding_when_height_is_zero
+    conduit = {id: "T12", conduit_height: 0}
+    result = check_conduit_height(conduit)
+    assert_equal :finding, result[:result]
+  end
+
 end

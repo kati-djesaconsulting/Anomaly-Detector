@@ -36,5 +36,17 @@ def check_gradient(conduit)
   end
 end
 
-#these functions check nodes 
+def check_conduit_height(conduit)
+    if conduit[:conduit_height].nil?
+        {rule: "conduit_height_present", object: conduit[:id], result: :finding,
+        message: "Pipe height is missing"}
+    elsif conduit[:conduit_height] <= 0
+        {rule: "conduit_height_present", object: conduit[:id], result: :finding,
+        message: "Pipe height must be greater than 0"}
+    else
+        {rule: "conduit_height_present", object: conduit[:id], result: :pass,
+        message: "Pipe height is #{conduit[:conduit_height]} mm"}
+    end
+end
+
 
