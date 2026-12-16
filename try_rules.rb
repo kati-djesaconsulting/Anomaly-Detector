@@ -1,5 +1,6 @@
 require_relative 'asset_data'
 require_relative 'anomaly_rules'
+require 'csv'
 
 #count/filter results
 results = []
@@ -23,3 +24,14 @@ results.each do |r|
         puts "FINDING #{r[:object]} (#{r[:rule]}): #{r[:message]}"
     end
 end
+
+CSV.open("anomaly_report.csv", "w") do |csv|
+    csv << ["rule", "object", "result", "message"]
+
+    results.each do |r|
+        csv << [r[:rule], r[:object], r[:result], r[:message]]
+    end
+
+end
+
+puts "Report saved to anomaly_report.csv"
