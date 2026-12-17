@@ -25,3 +25,7 @@ CSV.open("anomaly_report.csv", "w") do |csv|
 end
 
 puts "Report saved to anomaly_report.csv"
+
+puts worst_result(results, "MH03")
+puts worst_result(results, "MH03.1")
+puts worst_result(results, "MH01")

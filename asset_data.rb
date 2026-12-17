@@ -2,12 +2,12 @@
 # Levels in metres above datum; conduit_height in millimetres.
 
 NODES = [
-  { node_id: "MH01", ground_level: 52.40, chamber_floor: 50.10 },
-  { node_id: "MH02", ground_level: 51.80, chamber_floor: 49.60 },
-  { node_id: "MH03", ground_level: nil,   chamber_floor: 49.90 },  # problem: missing ground level
-  { node_id: "MH04", ground_level: 50.90, chamber_floor: 51.20 },  # problem: floor above ground
-  { node_id: "CSO1", ground_level: 50.20, chamber_floor: 47.80 },
-  { node_id: "OUT1", ground_level: 49.50, chamber_floor: 47.00 }
+  { node_id: "MH01", ground_level: 52.40, chamber_floor: 50.10, x: 10, y: 20 },
+  { node_id: "MH02", ground_level: 51.80, chamber_floor: 49.60, x: 35, y: 25 },
+  { node_id: "MH03", ground_level: nil,   chamber_floor: 49.90, x: 30, y: 75 },  # problem: missing ground level
+  { node_id: "MH04", ground_level: 50.90, chamber_floor: 51.20, x: 55, y: 45 },  # problem: floor above ground
+  { node_id: "CSO1", ground_level: 50.20, chamber_floor: 47.80, x: 75, y: 50 },
+  { node_id: "OUT1", ground_level: 49.50, chamber_floor: 47.00, x: 92, y: 65 }
 ]
 
 CONDUITS = [
