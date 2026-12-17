@@ -29,7 +29,7 @@ def find_node(id)
   NODES.find { |node| node[:node_id] == id }
 end
 
-# Map positions are 0-100; turn them into pixels for the drawing's size
+#map positions are 0-100; turn them into pixels for the drawing's size
 def to_pixels(node, width, height)
   margin = 40
   [margin + node[:x] / 100.0 * (width - 2 * margin),
@@ -56,16 +56,16 @@ window("Anomaly Detector - #{count_results(@results, :finding)} findings", 1200,
     horizontal_box {
       padded true
 
-      # ===== LEFT: network drawing =====
+      #LEFT: network drawing 
       group('Network') {
         area {
           on_draw do |params|
             w = params[:area_width]
             h = params[:area_height]
 
-            rectangle(0, 0, w, h) { fill r: 245, g: 246, b: 248 }   # background
+            rectangle(0, 0, w, h) { fill r: 245, g: 246, b: 248 }   #background
 
-            # pipes first, so the manholes sit on top of them
+            #pipes first, so the manholes sit on top of them
             CONDUITS.each do |conduit|
               x1, y1 = to_pixels(find_node(conduit[:us_node_id]), w, h)
               x2, y2 = to_pixels(find_node(conduit[:ds_node_id]), w, h)
@@ -84,12 +84,22 @@ window("Anomaly Detector - #{count_results(@results, :finding)} findings", 1200,
               text(x - 18, y + 16, 60) {
                 string(node[:node_id]) { font size: 12; color :black }
               }
+            end #finish manhole loop
+            
+            #legend (bottom-left)
+            [["Finding", :finding], ["Not evaluated", :not_evaluated], ["Pass", :pass]].each_with_index do |(name, kind), i|
+              lx = 15 + i * 130 #each item 130 pixels further right
+              ly = h - 20 #20 pixels up from the bottom
+              circle(lx + 6, ly, 6) {fill RESULT_COLOURS[kind]}
+              text(lx + 18, ly - 8, 110) {
+                string(name) {font size: 11; color :black}
+              }
             end
-          end
+          end #finishes on_draw
         }
       }
 
-      # ===== RIGHT: filter + results table =====
+      #RIGHT: filter + results table 
       vertical_box {
         padded true
 
