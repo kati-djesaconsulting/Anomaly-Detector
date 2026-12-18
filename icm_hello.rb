@@ -8,7 +8,7 @@ puts "Nodes: #{nodes.length}"
 puts "Conduits: #{conduits.length}"
 
 #the first 5 nodes, with their ground level and chamber floor
-nodes.first(5).each do |r|
+nodes.first(5).each do |ro|
   puts "#{ro.id}  ground: #{ro['ground_level'].inspect}  floor: #{ro['chamber_floor'].inspect}"
 end
 
