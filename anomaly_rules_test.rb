@@ -82,4 +82,36 @@ class AnomalyRulesTest < Minitest::Test
     assert_equal :finding, result[:result]
   end
 
+  #ds_invert_above_floor
+  def test_invert_passes_when_above_floor
+    nodes = [{node_id: "N1", chamber_floor: 49.0}]
+    conduit = {id: "T13", ds_node_id: "N1", ds_invert: 49.5}
+    result = check_ds_invert_above_floor(conduit, nodes)
+    assert_equal :pass, result[:result]
+  end
+
+  def test_invert_finding_when_below_floor
+    nodes = [{node_id: "N1", chamber_floor: 49.0}]
+    conduit = {id: "T14", ds_node_id: "N1", ds_invert: 48.5}
+    result = check_ds_invert_above_floor(conduit, nodes)
+    assert_equal :finding, result[:result]
+  end
+
+  def test_invert_not_evaluated_when_floor_missing
+    nodes = [{node_id: "N1", chamber_floor: nil}]
+    conduit = {id: "T15", ds_node_id: "N1", ds_invert: 48.5}
+    result = check_ds_invert_above_floor(conduit, nodes)
+    assert_equal :not_evaluated, result[:result]
+  end
+
+  def test_invert_not_evaluated_when_manhole_not_found
+    nodes = [{node_id: "N1", chamber_floor: 49.0}]
+    conduit = {id: "T15", ds_node_id: "NOPE", ds_invert: 48.5} #data can point at a manhole that is missing and not crash, should say "couldn't check"
+    result = check_ds_invert_above_floor(conduit, nodes)
+    assert_equal :not_evaluated, result[:result]
+  end
+
+
+
+
 end

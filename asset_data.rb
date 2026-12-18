@@ -17,3 +17,7 @@ CONDUITS = [
   { id: "MH04.1", us_node_id: "MH04", ds_node_id: "CSO1", us_invert: 51.20, ds_invert: 47.60, conduit_length: 60.0, conduit_height: 450 },  # problem: below CSO1 floor
   { id: "CSO1.1", us_node_id: "CSO1", ds_node_id: "OUT1", us_invert: 47.80, ds_invert: 47.10, conduit_length: 50.0, conduit_height: nil }   # problem: missing height
 ]
+#is the pipe below the floor
+#dhedk which manhole does the pipe flow into
+#what is that manhole's floor
+#is the pipe lower than the floor

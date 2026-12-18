@@ -49,4 +49,18 @@ def check_conduit_height(conduit)
     end
 end
 
+def check_ds_invert_above_floor(conduit, nodes)
+    ds_node = nodes.find { |n| n[:node_id] == conduit[:ds_node_id]}
+
+    if ds_node.nil? || conduit[:ds_invert].nil? || ds_node[:chamber_floor].nil?
+        {rule: "ds_invert_above_floor", object: conduit[:id], result: :not_evaluated,
+        message: "Downstream node, invert or floor is missing"}
+    elsif conduit[:ds_invert] < ds_node[:chamber_floor]
+        {rule: "ds_invert_above_floor", object: conduit[:id], result: :finding,
+        message: "Invert #{conduit[:ds_invert]} m is below #{ds_node[:node_id]} floor #{ds_node[:chamber_floor]} m"}
+    else
+        {rule: "ds_invert_above_floor", object:conduit[:id], result: :pass,
+        message: "Invert is at or above #{ds_node[:node_id]} floor"}
+    end
+end
 
