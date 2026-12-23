@@ -1,26 +1,40 @@
-#a pretend ICM network, so the adapter can be tested without ICM.
-#it copies only the bits of ICM the adapter uses: ro.id, ro['field'], and net.row_objects.
-
 class FakeRowObject
-    attr_reader :id #let people read ro.id
-    
-    def initialize(id, fields) #when making oen FakeRowObject it stores the ID and the fields inside the object
+    attr_reader :id
+
+    def initialize(id, fields)
         @id = id
         @fields = fields
     end
 
-    def [](field_name)  #what makes ro['ground_level'] work, can define what [] do
+    def [](field_name)
         @fields[field_name]
     end
 end
 
-class FakeNetwork
-    def initialize(tables)
-        @tables = tables
-    end
+# A pretend field description: ICM's WSFieldInfo has .name and .data_type
+FakeFieldInfo = Struct.new(:name, :data_type)
 
-    def row_objects(table_name) #returns the list for that table, or an empty list || [] if there isnt one, which is the same as ICM does
-        @tables[table_name] || []
+# A pretend table description: ICM's WSTableInfo has .name and .fields
+class FakeTableInfo
+    attr_reader :name, :fields
+
+    def initialize(name, field_names)
+        @name = name
+        @fields = field_names.map { |f| FakeFieldInfo.new(f, 'Double') }
     end
 end
 
+class FakeNetwork
+    def initialize(tables, field_lists = {})
+        @tables = tables
+        @field_lists = field_lists   # { 'hw_node' => ['node_id', 'ground_level', ...] }
+    end
+
+    def row_objects(table_name)
+        @tables[table_name] || []
+    end
+
+    def table(table_name)
+        FakeTableInfo.new(table_name, @field_lists[table_name] || [])
+    end
+end
