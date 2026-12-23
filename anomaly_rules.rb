@@ -64,3 +64,39 @@ def check_ds_invert_above_floor(conduit, nodes)
     end
 end
 
+#us_invert_above_floor: mirror of the downstream rule. Pipes leave manholes too, and a wrong floor shows up on both sides
+def check_us_invert_above_floor(conduit, nodes)
+    us_node = nodes.find { |n| n[:node_id] == conduit[:us_node_id]}
+
+    if us_node.nil? || conduit[:us_invert].nil? || us_node[:chamber_floor].nil?
+        {rule: "us_invert_above_floor", object: conduit[:id], result: not_evaluated, message: "Upstream node, invert or floor is missing"}
+    elsif conduit[:us_invert] < us_node[:chamber_floor]
+        {rule: "us_invert_above_floor", object: conduit[:id], result: :finding, message: "Invert #{conduit[:us_invert]} m is below #{us_node[:node_id]} floor #{us_node[:chamber_floor]} m"}
+    else
+        {rule: "us_invert_above_floor", object: conduit[:id], result: :pass, message: "Invert is at or above #{us_node[:node_id]} floor"}
+    end
+end
+
+def check_conduit_length_present(conduit)
+    if conduit[:conduit_length].nil?
+        {rule: "conduit_length_present", object: conduit[:id], result: :finding, message: "Pipe length is missing"}
+    elsif conduit[:conduit_length] <= 0
+        {rule: "conduit_length_present", object: conduit[:id], result: :finding, message: "Pipe length must be greater than 0 (it is #{conduit_length} m)"}
+    else
+        {rule: "conduit_length_present", object: conduit[:id], result: :pass, message: "Pipe length is #{conduit[:conduit_length]} m"}
+    end
+end
+
+def check_node_connected(node, links)
+    connected = links.any? { |l| l[:us_node_id] == node[:node_id || l[:ds_node_id] == node[:node_id]]}
+
+    if connected
+        {rule: "node_connected", object: node[:node_id], result: :pass, message: "At least one link connects to this node"}
+    else
+        {rule: "node_connected", object: node[:node_id], result: :finding, message: "No link of any type connects to this node"}
+    end
+end
+
+
+
+

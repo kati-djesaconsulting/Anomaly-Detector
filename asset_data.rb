@@ -7,7 +7,10 @@ NODES = [
   { node_id: "MH03", ground_level: nil,   chamber_floor: 49.90, x: 30, y: 75 },  # problem: missing ground level
   { node_id: "MH04", ground_level: 50.90, chamber_floor: 51.20, x: 55, y: 45 },  # problem: floor above ground
   { node_id: "CSO1", ground_level: 50.20, chamber_floor: 47.80, x: 75, y: 50 },
-  { node_id: "OUT1", ground_level: 49.50, chamber_floor: 47.00, x: 92, y: 65 }
+  { node_id: "OUT1", ground_level: 49.50, chamber_floor: 47.00, x: 92, y: 65 },
+  { node_id: "PS01", ground_level: 50.00, chamber_floor: 46.50, x: 80, y: 85}, #only a pump connects to it
+  {node_id: "MH05", ground_level: 51.00, chamber_floor: 49.00, x: 15, y: 90} #problem: nothing connects to it
+
 ]
 
 CONDUITS = [
@@ -21,3 +24,10 @@ CONDUITS = [
 #dhedk which manhole does the pipe flow into
 #what is that manhole's floor
 #is the pipe lower than the floor
+
+#pumps are links too, they have no inverts or pipe sizes, so the conduit rules skip them
+PUMPS = [{id: "CSO1.2", us_node_id: "CS01", ds_node_id: "PS01"}]
+
+#every link of every type, like ICM's '_links' category
+lINKS = CONDUITS + PUMPS
+
