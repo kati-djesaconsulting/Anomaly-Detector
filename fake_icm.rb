@@ -12,7 +12,7 @@ class FakeRowObject
 end
 
 # A pretend field description: ICM's WSFieldInfo has .name and .data_type
-FakeFieldInfo = Struct.new(:name, :data_type)
+FakeFieldInfo = Struct.new(:name, :data_type) #shortcut for a tiny class that just holds two balues
 
 # A pretend table description: ICM's WSTableInfo has .name and .fields
 class FakeTableInfo
@@ -31,7 +31,13 @@ class FakeNetwork
     end
 
     def row_objects(table_name)
-        @tables[table_name] || []
+        if table_name == '_links' && !@tables.key?
+            ('_links') #like ICM's '_links' category: every link table together
+            link_tables = ['hw_conduit', 'hw_pump', 'hw_weir', 'hw_orifice']
+            link_tables.flat_map { |t| @tables[t] || []}
+        else
+            @tables[table_name] || []
+        end
     end
 
     def table(table_name)

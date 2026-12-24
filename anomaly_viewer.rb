@@ -1,9 +1,12 @@
 require 'glimmer-dsl-libui'
+
 require_relative 'asset_data'
 require_relative 'audit'
+require_relative 'result_helpers'
+
 include Glimmer
 
-@results = run_all_checks(NODES, CONDUITS)
+@results = run_all_checks(NODES, CONDUITS, LINKS)
 
 FILTERS = {
   "All"           => nil,

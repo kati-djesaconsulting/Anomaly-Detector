@@ -29,5 +29,5 @@ CONDUITS = [
 PUMPS = [{id: "CSO1.2", us_node_id: "CS01", ds_node_id: "PS01"}]
 
 #every link of every type, like ICM's '_links' category
-lINKS = CONDUITS + PUMPS
+LINKS = CONDUITS + PUMPS
 

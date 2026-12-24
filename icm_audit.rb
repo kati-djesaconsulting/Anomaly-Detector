@@ -9,11 +9,12 @@ require_relative 'audit'
 
 net = WSApplication.current_network
 
-nodes, conduits = read_network(net)
-results = run_all_checks(nodes, conduits)
+nodes, conduits, links = read_network(net)
+results = run_all_checks(nodes, conduits, links)
 
 puts "Nodes read: #{nodes.length}"
 puts "Conduits read: #{conduits.length}"
+puts "Links of all types read: #{links.length}"
 
 #an empty network usually means the wrong table name or no network open - say so loudly
 if nodes.empty? && conduits.empty?

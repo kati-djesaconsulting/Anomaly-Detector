@@ -1,9 +1,10 @@
 require_relative 'asset_data'
 require_relative 'audit'
+require_relative 'result_helpers'
 require 'csv'
 
 #count/filter results
-results = run_all_checks(NODES, CONDUITS)
+results = run_all_checks(NODES, CONDUITS, LINKS)
 
 puts "Checks run: #{results.length}"
 puts "Pass: #{count_results(results, :pass)}"
