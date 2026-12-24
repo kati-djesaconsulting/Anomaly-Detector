@@ -11,6 +11,9 @@ puts "Pass: #{count_results(results, :pass)}"
 puts "Finding: #{count_results(results, :finding)}"
 puts "Not evaluated: #{count_results(results, :not_evaluated)}"
 
+#new rule-by-rule summary
+print_rule_summary(results)
+
 results.each do |r|
     if r[:result] == :finding
         puts "FINDING #{r[:object]} (#{r[:rule]}): #{r[:message]}"
