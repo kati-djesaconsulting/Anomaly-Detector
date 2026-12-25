@@ -1,9 +1,7 @@
 
-# audit.rb
-
 require_relative 'anomaly_rules'
 
-# links = every link of every type (conduits, pumps, weirs...).
+# Links = every link of every type (conduits, pumps, weirs...).
 # If no list of links is given, conduits are used instead.
 
 def run_all_checks(nodes, conduits, links = conduits)
@@ -26,26 +24,32 @@ def run_all_checks(nodes, conduits, links = conduits)
   results
 end
 
-#one line per rule: how many pass, findings and not evaluated
+# One line per rule: counts passes, findings and not evaluated.
 def summary_by_rule(results)
-    results.group_by {|r| r[:rule]}.map do |rule, rule_results|
-        {
-            rule: rule,
-            pass: count_results(rule_results, :pass),
-            finding: count_results(rule_results, :finding),
-            not_evaluated: count_results(rule_results, :not_evaluated)
-        }
-    end
+  results.group_by { |r| r[:rule] }.map do |rule, rule_results|
+    {
+      rule: rule,
+      pass: rule_results.count { |r| r[:result] == :pass },
+      finding: rule_results.count { |r| r[:result] == :finding },
+      not_evaluated: rule_results.count { |r| r[:result] == :not_evaluated }
+    }
+  end
 end
 
-#prints the per-rule table and warns about rules that could not check anything
+# Prints the per-rule table and warns about rules that could not check anything.
 def print_rule_summary(results)
-    puts format("%-24s %6s %8s %8s", "Rule", "Pass", "Finding", "Not eval")
-    summary_by_rule(results).each do |s|
-        puts format("#-24 %6d %8d %8d", s[:rule], s[:pass], s[:finding], s[:not_evaluated])
-        if s[:pass] + s[:finding] == 0
-            puts "  WARNING: #{s[:rule]} could not chck a single object - look at its field"
-        end
-    end
-end
+  puts format("%-24s %6s %8s %8s",
+              "Rule", "Pass", "Finding", "Not eval")
 
+  summary_by_rule(results).each do |s|
+    puts format("%-24s %6d %8d %8d",
+                s[:rule],
+                s[:pass],
+                s[:finding],
+                s[:not_evaluated])
+
+    if s[:pass] + s[:finding] == 0
+      puts "  WARNING: #{s[:rule]} could not check a single object - look at its fields"
+    end
+  end
+end

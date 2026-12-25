@@ -24,16 +24,28 @@ class FakeTableInfo
     end
 end
 
+#a pretend model object: ICM's network_model_object has .name
+FakeModelObject = Struct.new(:name)
+
 class FakeNetwork
     def initialize(tables, field_lists = {})
         @tables = tables
         @field_lists = field_lists   # { 'hw_node' => ['node_id', 'ground_level', ...] }
     end
 
+    def network_model_object
+        FakeModelObject.new('Fake test network')
+    end
+
+    def current_scenario
+        'Base'
+    end
+
     def row_objects(table_name)
-        if table_name == '_links' && !@tables.key?
-            ('_links') #like ICM's '_links' category: every link table together
+        if table_name == '_links'
             link_tables = ['hw_conduit', 'hw_pump', 'hw_weir', 'hw_orifice']
+
+            #flat_map means you can check all link types together rather than just conduits
             link_tables.flat_map { |t| @tables[t] || []}
         else
             @tables[table_name] || []

@@ -3,6 +3,31 @@
 # Converts InfoWorks ICM row objects into ordinary Ruby hashes.
 # Read-only: never modifies the network.
 
+#this moves the field list from icm_fields.rb into the adapter, so the list lives next to the code that reads those fields:
+#every ICM field this adapter reads. If ICM does not have one of these
+#the rules would quietly get nil, so icm_audit.rb stops instead
+
+REQUIRED_FIELDS = {
+    'hw_node' => ['node_id', 'ground_level', 'chamber_floor'],
+    'hw_conduit' => ['us_node_id', 'ds_node_id', 'link_suffix', 'us_invert', 'ds_invert', 'conduit_length', 'conduit_height']
+}
+
+#returns a list like ["hw_conduit.conduit_height"] - empty when everything is there
+def missing_fields(net)
+    missing = []
+    REQUIRED_FIELDS.each do |table_name, wanted|
+        names = net.table(table_name).fields.map { |f| f.name}
+        wanted.each do |field|
+            #whenever you add a field to node_to_hash or conduit_to_hash, add it to REQUIRED_FIELDS too
+            missing << "#{table_name}.#{field}" unless names.include?(field) #unless means 'if not'
+        end
+    end
+    missing
+end
+
+
+
+
 def node_to_hash(ro)
   {
     node_id: ro.id,

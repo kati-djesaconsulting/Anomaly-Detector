@@ -1,0 +1,6 @@
+Network: Fake test network
+Scenario: Base
+ICM version: fake-1.0
+Run at: 2026-12-25 22:14:20 +0000
+Nodes: 2, conduits: 1, links: 1
+Checks: 11, pass: 8, finding: 2, not evaluated: 1
