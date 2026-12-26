@@ -1,0 +1,71 @@
+{
+  "source": "Training",
+  "expected": 5,
+  "seen": 5,
+  "errors": 1,
+  "warnings": 4,
+  "information": 0,
+  "missing_text": 1,
+  "records": [
+    {
+      "ordinal": 1,
+      "scenario": "Base",
+      "type": "Warning",
+      "priority": "2",
+      "code": "2056",
+      "object_type": "Conduit",
+      "object_id": "007.1",
+      "field": "ds_invert",
+      "field_description": "Downstream invert",
+      "message": "Example warning at the downstream end"
+    },
+    {
+      "ordinal": 2,
+      "scenario": "Base",
+      "type": "Warning",
+      "priority": "2",
+      "code": "2056",
+      "object_type": "Conduit",
+      "object_id": "007.1",
+      "field": "ds_invert",
+      "field_description": "Downstream invert",
+      "message": "Example warning at the downstream end"
+    },
+    {
+      "ordinal": 3,
+      "scenario": "Base",
+      "type": "Warning",
+      "priority": "2",
+      "code": "2054",
+      "object_type": "Conduit",
+      "object_id": "007.1",
+      "field": "us_invert",
+      "field_description": "Upstream invert",
+      "message": "Example upstream warning, check level\nSee sketch A"
+    },
+    {
+      "ordinal": 4,
+      "scenario": "Option A",
+      "type": "Warning",
+      "priority": "2",
+      "code": "2309",
+      "object_type": "Subcatchment",
+      "object_id": "003",
+      "field": "system_type",
+      "field_description": "System type",
+      "message": ""
+    },
+    {
+      "ordinal": 5,
+      "scenario": "Option A",
+      "type": "Error",
+      "priority": "1",
+      "code": "99999",
+      "object_type": "Node",
+      "object_id": "0007",
+      "field": "test_field",
+      "field_description": "Example field",
+      "message": "Unrecognised test code at Café Lane"
+    }
+  ]
+}
