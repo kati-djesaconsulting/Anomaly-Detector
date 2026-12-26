@@ -1,9 +1,0 @@
-[
-  {
-    "source": "Training",
-    "file": "five_rows.csv",
-    "encoding": "UTF-8 with BOM",
-    "expected": 5,
-    "sha256": "27BBDCC3065E3EAF9D653E180BBC039B3B48272947A90B32BD908A2740D0F460"
-  }
-]
