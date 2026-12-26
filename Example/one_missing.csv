@@ -1,0 +1,6 @@
+﻿"scenario","type","priority","code","object_type","object_id","field","field_description","message"
+"Base","Warning","2","2056","Conduit","007.1","ds_invert","Downstream invert","Example warning at the downstream end"
+"Base","Warning","2","2056","Conduit","007.1","ds_invert","Downstream invert","Example warning at the downstream end"
+"Base","Warning","2","2054","Conduit","007.1","us_invert","Upstream invert","Example upstream warning, check level
+See sketch A"
+"Option A","Warning","2","2309","Subcatchment","003","system_type","System type",""
