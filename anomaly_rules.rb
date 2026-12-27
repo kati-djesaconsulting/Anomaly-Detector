@@ -1,6 +1,6 @@
-
-# anomaly_rules.rb
-# Contains individual hydraulic anomaly detection rules.
+#contains individual hydraulic anomaly detection rules
+require_relative 'config'
+require_relative 'helpers'
 
 def check_ground_level_present(node)
   if node[:ground_level].nil?
@@ -21,28 +21,19 @@ def check_ground_level_present(node)
 end
 
 def check_floor_below_ground(node)
-  if node[:chamber_floor].nil? || node[:ground_level].nil?
-    {
-      rule: "floor_below_ground",
-      object: node[:node_id],
-      result: :not_evaluated,
-      message: "Ground level or chamber floor is missing"
-    }
+  if no_chamber?(node)
+    {rule: "floor_below_ground", object: node[:node_id], result: :not_applicable,
+    message: "#{node[:node_type]} nodes have no chamber"}
+  elsif !usable?(node[:chamber_floor]) || !usable?(node[:ground_level])
+    {rule: "floor_below_ground", object: node[:node_id], result: :not_evaluated,
+    message: "Ground level or chamber floor is missing" }
   elsif node[:chamber_floor] > node[:ground_level]
-    {
-      rule: "floor_below_ground",
-      object: node[:node_id],
-      result: :finding,
-      message: "Floor #{node[:chamber_floor]} m is above ground #{node[:ground_level]} m"
-    }
+    {rule: "floor_below_ground", object: node[:node_id], result: :finding,
+    message: "Floor #{node[:chamber_floor]} m is above ground #{node[:ground_level]} m" }
   else
-    {
-      rule: "floor_below_ground",
-      object: node[:node_id],
-      result: :pass,
-      message: "Floor is below ground"
-    }
-  end
+    {rule: "floor_below_ground", object: node[:node_id], result: :pass,
+    message: "Floor is below ground"}
+    end
 end
 
 def check_gradient(conduit)

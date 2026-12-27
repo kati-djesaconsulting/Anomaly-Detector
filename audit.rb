@@ -21,6 +21,10 @@ def run_all_checks(nodes, conduits, links = conduits)
     results << check_ds_invert_above_floor(conduit, nodes)
   end
 
+  #a stable ID for every result: the same rule on the same object alwyas gets the same ID
+  #so two runs can be compared line by line
+  results.each { |r| r[:finding_id] = "#{r[:rule]}:#{r[:object]}"}
+
   results
 end
 
