@@ -27,7 +27,7 @@ net = mo.open
 # Always close the network, even if the audit raises an error
 begin
   # Explicitly select the base scenario
-  net.current_scenario = nil
+  net.current_scenario = 'Base'
 
   # Run the audit
   run_audit(net, File.dirname(File.expand_path(__FILE__)))
