@@ -31,11 +31,19 @@ end
 # One line per rule: counts passes, findings and not evaluated.
 def summary_by_rule(results)
   results.group_by { |r| r[:rule] }.map do |rule, rule_results|
+    pass = rule_results.count { |r| r[:result] == :pass }
+    finding = rule_results.count { |r| r[:result] == :finding }
+    not_evaluated = rule_results.count { |r| r[:result] == :not_evaluated }
+    not_applicable = rule_results.count { |r| r[:result] == :not_applicable }
+
     {
       rule: rule,
-      pass: rule_results.count { |r| r[:result] == :pass },
-      finding: rule_results.count { |r| r[:result] == :finding },
-      not_evaluated: rule_results.count { |r| r[:result] == :not_evaluated }
+      pass: pass,
+      finding: finding,
+      not_evaluated: not_evaluated,
+      not_applicable: not_applicable,
+      eligible: rule_results.length - not_applicable,
+      evaluated: pass + finding
     }
   end
 end

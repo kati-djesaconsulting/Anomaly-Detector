@@ -16,7 +16,8 @@ def write_json_report(results, run_info, path)
     data = {
         run: run_info,
         summary: summary_by_rule(results),
-        results: result
+        results: results
     }
+
     File.write(path, JSON.pretty_generate(data))
 end

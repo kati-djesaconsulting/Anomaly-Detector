@@ -19,7 +19,8 @@ FILTERS = {
 RESULT_COLOURS = {
   finding:       { r: 200, g: 40,  b: 40 },    # red
   not_evaluated: { r: 150, g: 150, b: 150 },   # grey
-  pass:          { r: 46,  g: 160, b: 67 }     # green
+  pass:          { r: 46,  g: 160, b: 67 },    # green
+  not_applicable: { r: 210, g: 210, b: 215 }   # light grey
 }
 
 def rows_for(choice)

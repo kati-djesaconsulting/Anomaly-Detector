@@ -22,8 +22,12 @@ end
 
 def check_floor_below_ground(node)
   if no_chamber?(node)
-    {rule: "floor_below_ground", object: node[:node_id], result: :not_applicable,
-    message: "#{node[:node_type]} nodes have no chamber"}
+    {
+        rule: "floor_below_ground",
+        object: node[:node_id],
+        result: :not_applicable,
+        message: "#{node[:node_type]} nodes have no chamber"
+    }
   elsif !usable?(node[:chamber_floor]) || !usable?(node[:ground_level])
     {rule: "floor_below_ground", object: node[:node_id], result: :not_evaluated,
     message: "Ground level or chamber floor is missing" }
