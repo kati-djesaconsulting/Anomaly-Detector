@@ -70,3 +70,27 @@ def read_network(net)
 
   [nodes, conduits, links]
 end
+
+#reads one table, recording whether it worked, so a failure is reported instead of hidden
+def read_stage(stages, name)
+    items = yield
+    stages << { stage: name, status: 'ok', count: items.length }
+    items
+rescue => e
+    stages << { stage: name, status: 'failed', count: 0, error: e.message }
+    []
+end
+
+#like read_network, but also returns a list of stages and whether each succeeded
+def read_network_with_stages(net)
+    stages = []
+    nodes    = read_stage(stages, 'hw_node')    { net.row_objects('hw_node').map { |ro| node_to_hash(ro) } }
+    conduits = read_stage(stages, 'hw_conduit') { net.row_objects('hw_conduit').map { |ro| conduit_to_hash(ro) } }
+    links    = read_stage(stages, '_links')     { net.row_objects('_links').map { |ro| link_to_hash(ro) } }
+    [nodes, conduits, links, stages]
+end
+
+#IDs that appear more than once - a native key must be unique
+def duplicate_ids(items, key)
+    items.group_by { |item| item[key] }.select { |id, group| group.length > 1 }.keys
+end
