@@ -19,7 +19,8 @@ class AuditTest < Minitest::Test
 
   def test_missing_fields_names_the_missing_one
     net = FakeNetwork.new({}, {
-      'hw_node'    => ['node_id', 'ground_level', 'chamber_floor'],
+      #adapter now expects node_type, check that a different required field is missing
+      'hw_node' => ['node_id', 'ground_level', 'chamber_floor', 'node_type'],
       'hw_conduit' => ['us_node_id', 'ds_node_id', 'link_suffix', 'us_invert', 'ds_invert', 'conduit_length']
     })
     assert_equal ["hw_conduit.conduit_height"], missing_fields(net)

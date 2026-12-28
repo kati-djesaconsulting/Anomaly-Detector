@@ -1,5 +1,6 @@
 #lets icm_audit.rb run on a Mac by pretending to be ICM.
 require_relative 'fake_icm'
+require_relative 'icm_adapter'
 
 #a stand-in for ICM's WSApplication
 class WSApplication
@@ -20,11 +21,7 @@ class WSApplication
             'us_invert' => 50.1, 'ds_invert' => 50.3, 'conduit_length' => 40.0, 'conduit_height' => 300 })
         ]
       },
-      {
-        'hw_node'    => ['node_id', 'ground_level', 'chamber_floor'],
-        'hw_conduit' => ['us_node_id', 'ds_node_id', 'link_suffix', 'us_invert',
-                         'ds_invert', 'conduit_length', 'conduit_height']
-      }
+        REQUIRED_FIELDS
     )
   end
 end

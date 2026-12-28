@@ -1,5 +1,6 @@
 #icm exchange tester
 require_relative 'fake_icm'
+require_relative 'icm_adapter'
 
 #a pretend network tree object: .open gives the network
 FakeNetworkObject = Struct.new(:network) do
@@ -12,15 +13,17 @@ class FakeDatabase
   def model_object_from_type_and_id(type, id)
     return nil unless type == 'Model Network' && id == 7
     FakeNetworkObject.new(FakeNetwork.new(
-      {
-        'hw_node' => [FakeRowObject.new('MH01', { 'ground_level' => 52.4, 'chamber_floor' => 50.1 })],
-        'hw_conduit' => []
-      },
-      {
-        'hw_node'    => ['node_id', 'ground_level', 'chamber_floor'],
-        'hw_conduit' => ['us_node_id', 'ds_node_id', 'link_suffix', 'us_invert',
-                         'ds_invert', 'conduit_length', 'conduit_height']
-      }
+  {
+    'hw_node' => [
+      FakeRowObject.new('MH01', {
+        'ground_level' => 52.4,
+        'chamber_floor' => 50.1,
+        'node_type' => 'Manhole'
+      })
+    ],
+    'hw_conduit' => []
+  },
+    REQUIRED_FIELDS
     ))
   end
 end

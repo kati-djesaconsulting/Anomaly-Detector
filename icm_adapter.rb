@@ -8,7 +8,7 @@
 #the rules would quietly get nil, so icm_audit.rb stops instead
 
 REQUIRED_FIELDS = {
-    'hw_node' => ['node_id', 'ground_level', 'chamber_floor'],
+    'hw_node' => ['node_id', 'ground_level', 'chamber_floor', 'node_type'],
     'hw_conduit' => ['us_node_id', 'ds_node_id', 'link_suffix', 'us_invert', 'ds_invert', 'conduit_length', 'conduit_height']
 }
 
@@ -25,12 +25,10 @@ def missing_fields(net)
     missing
 end
 
-
-
-
 def node_to_hash(ro)
   {
     node_id: ro.id,
+    node_type: ro['node_type'], # Reads the node type from ICM
     ground_level: ro['ground_level'],
     chamber_floor: ro['chamber_floor']
   }
