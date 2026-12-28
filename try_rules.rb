@@ -1,31 +1,24 @@
 require_relative 'asset_data'
 require_relative 'audit'
-require_relative 'result_helpers'
-require 'csv'
+require_relative 'report_writer'
 
-#count/filter results
+validate_config
 results = run_all_checks(NODES, CONDUITS, LINKS)
 
 puts "Checks run: #{results.length}"
-puts "Pass: #{count_results(results, :pass)}"
-puts "Finding: #{count_results(results, :finding)}"
-puts "Not evaluated: #{count_results(results, :not_evaluated)}"
-
-#new rule-by-rule summary
+[:pass, :finding, :not_evaluated, :not_applicable].each do |kind|
+    puts "#{kind}: #{count_results(results, kind)}"
+end
+puts ""
 print_rule_summary(results)
+puts ""
 
 results.each do |r|
     if r[:result] == :finding
-        puts "FINDING #{r[:object]} (#{r[:rule]}): #{r[:message]}"
+        puts "FINDING #{r[:finding_id]}: #{r[:message]}"
     end
 end
 
-CSV.open("anomaly_report.csv", "w") do |csv|
-    csv << ["rule", "object", "result", "message"]
-
-    results.each do |r|
-        csv << [r[:rule], r[:object], r[:result], r[:message]]
-    end
-end
-
-puts "Report saved to anomaly_report.csv"
+write_csv_report(results, "anomaly_report.csv")
+write_json_report(results, { source: "asset_data.rb test network" }, "anomaly_report.json")
+puts "Reports saved to anomaly_report.csv and anomaly_report.json"
