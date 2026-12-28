@@ -1,0 +1,55 @@
+{
+  "run": {
+    "status": "complete",
+    "network": "Fake test network",
+    "network_id": 7,
+    "commit_id": 41,
+    "scenario": "Base",
+    "icm_version": "fake-1.0",
+    "run_at": "2026-12-28 15:40:41 +0000",
+    "nodes": 1,
+    "conduits": 0,
+    "links": 0,
+    "gradient_tolerance_m_per_m": 0.0,
+    "expected_target": {
+      "network_name": "Fake test network",
+      "scenario": "Base"
+    }
+  },
+  "status": "complete",
+  "stages": [
+    {
+      "stage": "hw_node",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "stage": "hw_conduit",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "stage": "_links",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "stage": "unique_ids",
+      "status": "ok",
+      "count": 0,
+      "duplicates": []
+    }
+  ],
+  "result_count": 3,
+  "outputs": [
+    "anomaly_report.csv",
+    "anomaly_report.json"
+  ],
+  "code_sha256": {
+    "config.rb": "66dcbc035f64c1ff35cb7de76f9493c43c258f364f045eda911a0e9c598cdf8d",
+    "helpers.rb": "23be426a5201df3324f7de9de4e614372e48add87276e247b37bf220b51c8e92",
+    "anomaly_rules.rb": "7c2d8c4fb07a400ecc61be26e8610183f6e9967957a75eeb28cac0160b14e2a9",
+    "audit.rb": "2be5cee00f340422697cd296e4c83e0d84dc97b5206f79494b019fa60a30d40f",
+    "icm_adapter.rb": "9c4ace4ac8e67e54d3e4609fccc69bd89afeed17b517012d893ab0492797cd78"
+  }
+}

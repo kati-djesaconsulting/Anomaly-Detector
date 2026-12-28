@@ -1,0 +1,71 @@
+{
+  "run": {
+    "status": "complete",
+    "network": "Fake test network",
+    "network_id": 7,
+    "commit_id": 41,
+    "scenario": "Base",
+    "icm_version": "fake-1.0",
+    "run_at": "2026-12-28 15:41:16 +0000",
+    "nodes": 1,
+    "conduits": 0,
+    "links": 0,
+    "gradient_tolerance_m_per_m": 0.0,
+    "expected_target": {
+      "network_name": "Fake test network",
+      "scenario": "Base"
+    }
+  },
+  "summary": [
+    {
+      "rule": "ground_level_present",
+      "pass": 1,
+      "finding": 0,
+      "not_evaluated": 0,
+      "not_applicable": 0,
+      "eligible": 1,
+      "evaluated": 1
+    },
+    {
+      "rule": "floor_below_ground",
+      "pass": 1,
+      "finding": 0,
+      "not_evaluated": 0,
+      "not_applicable": 0,
+      "eligible": 1,
+      "evaluated": 1
+    },
+    {
+      "rule": "node_connected",
+      "pass": 0,
+      "finding": 1,
+      "not_evaluated": 0,
+      "not_applicable": 0,
+      "eligible": 1,
+      "evaluated": 1
+    }
+  ],
+  "results": [
+    {
+      "rule": "ground_level_present",
+      "object": "MH01",
+      "result": "pass",
+      "message": "Ground level is 52.4 m",
+      "finding_id": "ground_level_present:MH01"
+    },
+    {
+      "rule": "floor_below_ground",
+      "object": "MH01",
+      "result": "pass",
+      "message": "Floor is below ground",
+      "finding_id": "floor_below_ground:MH01"
+    },
+    {
+      "rule": "node_connected",
+      "object": "MH01",
+      "result": "finding",
+      "message": "No link of any type connects to this node",
+      "finding_id": "node_connected:MH01"
+    }
+  ]
+}

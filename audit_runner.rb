@@ -5,6 +5,7 @@ require_relative 'icm_adapter'
 require_relative 'audit'
 require_relative 'report_writer'
 require_relative 'manifest'
+require_relative 'result_helpers'
 
 # net    - an open ICM network (WSOpenNetwork)
 # folder - where to save the reports

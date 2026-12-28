@@ -23,8 +23,7 @@ raise "No Model Network with ID #{network_id}" if mo.nil?
 net = mo.open
 exit_code = 1
 begin
-    net.current_scenario = (expected[:scenario] == 'Base' ? nil : expected[:scenario])
-
+    # Keep the network's actual scenario unchanged for target validation.
     problems = check_target(mo, net, expected)
     if problems.any?
         problems.each { |p| puts "TARGET MISMATCH: #{p}" }

@@ -15,7 +15,7 @@ def worst_result(results, object_id)
     :finding
   elsif object_results.any? { |result| result[:result] == :not_evaluated }
     :not_evaluated
-  elsif mine.any? {|r| r[:result] == :pass}   
+  elsif object_results.any? { |r| r[:result] == :pass }
     :pass
 else
     :not_applicable
