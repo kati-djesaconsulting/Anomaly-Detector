@@ -25,7 +25,7 @@ class FakeTableInfo
 end
 
 #a pretend model object: ICM's network_model_object has .name
-FakeModelObject = Struct.new(:name)
+FakeModelObject = Struct.new(:name, :id, :current_commit_id, :latest_commit_id)
 
 class FakeNetwork
     attr_accessor :current_scenario
@@ -39,7 +39,7 @@ class FakeNetwork
     end
 
     def network_model_object
-        FakeModelObject.new('Fake test network')
+        FakeModelObject.new('Fake test network', 7, 41, 41)
     end
 
     def close
