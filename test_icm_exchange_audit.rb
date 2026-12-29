@@ -35,5 +35,5 @@ class WSApplication
   end
 end
 
-ARGV.replace(['ICM', '7', 'Fake test network', 'Base'])   # pretend: ICMExchange icm_exchange_audit.rb 7 "Fake test network" Base
+ARGV.replace(['ICM', '7', 'Wrong name', 'Base'])   # pretend: ICMExchange icm_exchange_audit.rb 7 "Fake test network" Base
 load File.join(__dir__, 'icm_exchange_audit.rb')
