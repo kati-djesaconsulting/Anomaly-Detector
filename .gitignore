@@ -2,3 +2,4 @@ anomaly_report.csv
 *.docx
 *.csv
 !Example/*.csv
+runs/
