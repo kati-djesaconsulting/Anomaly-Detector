@@ -26,6 +26,11 @@ def import_validation_csv(path)
             [key, row[heading]]
         end.to_h
 
+        #check that every imported message has an object ID
+        if record[:object_id].to_s.strip.empty?
+            raise "Missing object ID on CSV line #{i+2}"
+        end
+
         record[:type] = record[:type].to_s.downcase
         record[:source] = File.basename(path)
         record[:line] = i + 2
